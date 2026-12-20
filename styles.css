@@ -68,3 +68,19 @@
 .featured-stack .project-card .visual:before,.featured-stack .project-card .visual:after{content:"";position:absolute;border:1px solid #c5e8ff66;border-radius:50%;width:75%;aspect-ratio:1;transform:rotateX(70deg);box-shadow:0 0 30px #4bb7ff44}
 .featured-stack .project-card .visual:after{width:52%;transform:rotateY(70deg) rotateZ(35deg)}
 @media(max-width:760px){.featured-stack .project-stack{height:auto}.featured-stack .project-card{min-height:0;padding:22px;grid-template-columns:1fr}.featured-stack .project-card .visual{min-height:200px}.featured-stack .project-card{position:relative;top:auto!important;margin-bottom:18px}}
+
+/* Compact brand mark for the floating glass navigation */
+.brand{display:flex;align-items:center;gap:11px;min-width:max-content}
+.brand-icon{display:block;width:43px;height:43px;object-fit:contain;filter:drop-shadow(0 3px 7px #087cf044)}
+.brand-name{font:800 12px 'Space Grotesk';letter-spacing:.105em;color:#102237;white-space:nowrap}
+@media(max-width:760px){.brand-icon{width:39px;height:39px}.brand-name{font-size:11px;letter-spacing:.08em}}
+/* Initial hero-card sequence: keep the entire page still until the 3D reveal completes */
+html.booting,body.booting{overflow:hidden!important;scroll-behavior:auto!important}
+body.booting .shell>*:not(.hero){animation:none!important;transition:none!important}
+body.booting .hero-title,body.booting .hero .eyebrow,body.booting .hero .hero-bottom,body.booting .hero .side-note{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
+body.booting .marquee-row,body.booting .float-code,body.booting .hero-orbit,body.booting .orbit{animation-play-state:paused!important}
+body.booting .hero-object{opacity:0;animation:heroCardEntrance 2.45s cubic-bezier(.16,.8,.2,1) .15s forwards!important;transform-style:preserve-3d}
+body.booting .hero-object-face,body.booting .hero-object-back,body.booting .hero-object-side{transition:none!important}
+@keyframes heroCardEntrance{0%{opacity:0;transform:translate3d(0,90px,-260px) rotateX(38deg) rotateY(-34deg) scale(.58)}58%{opacity:1;transform:translate3d(0,-12px,35px) rotateX(-7deg) rotateY(12deg) scale(1.035)}78%{transform:translate3d(0,5px,0) rotateX(3deg) rotateY(-5deg) scale(.99)}100%{opacity:1;transform:translate3d(0,0,0) rotateY(-9deg) rotateX(5deg) scale(1)}}
+body.ready .hero-object{animation:brandLevitate 8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){body.booting .hero-object{animation:none!important;opacity:1!important;transform:none!important}html.booting,body.booting{overflow:auto!important}}
