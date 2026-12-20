@@ -84,3 +84,8 @@ body.booting .hero-object-face,body.booting .hero-object-back,body.booting .hero
 @keyframes heroCardEntrance{0%{opacity:0;transform:translate3d(0,90px,-260px) rotateX(38deg) rotateY(-34deg) scale(.58)}58%{opacity:1;transform:translate3d(0,-12px,35px) rotateX(-7deg) rotateY(12deg) scale(1.035)}78%{transform:translate3d(0,5px,0) rotateX(3deg) rotateY(-5deg) scale(.99)}100%{opacity:1;transform:translate3d(0,0,0) rotateY(-9deg) rotateX(5deg) scale(1)}}
 body.ready .hero-object{animation:brandLevitate 8s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){body.booting .hero-object{animation:none!important;opacity:1!important;transform:none!important}html.booting,body.booting{overflow:auto!important}}
+
+/* Keep the supplied black logo artwork intact in the 3D hero card */
+.hero-object-face{background:#000!important;border-color:#238fe8aa!important;box-shadow:0 35px 75px #000c,0 0 80px #087cf044,inset 0 1px #ffffff22!important}
+.hero-object-face:before{background:linear-gradient(115deg,#ffffff12,transparent 36%,#087cf022 70%,transparent)!important}
+.hero-object-face img{width:96%;mix-blend-mode:normal!important;filter:drop-shadow(0 12px 18px #0008)!important}
