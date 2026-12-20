@@ -6,3 +6,21 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 .book-pin{background:radial-gradient(ellipse at 50% 50%,#0b3d6b2e,transparent 52%),#070a10}
+
+.marquee-section{padding-top:46px;padding-bottom:46px;gap:14px}
+.marquee-row{justify-content:flex-start;gap:14px;width:max-content;will-change:transform}
+.marquee-tile{width:clamp(230px,27vw,390px);height:clamp(145px,16vw,220px);border:1px solid #b6d9ff2b;border-radius:15px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:18px 20px;background:radial-gradient(circle at 75% 45%,#087cf04c,transparent 45%),linear-gradient(135deg,#10243a,#070d16)}
+.marquee-tile:after{content:"";position:absolute;width:130px;height:130px;border:1px solid #a5d2ff35;border-radius:30px;right:24px;top:35px;transform:rotate(35deg);box-shadow:0 0 55px #087cf022,inset 0 0 30px #087cf018}
+.marquee-tile small,.marquee-tile span{font:8px 'DM Mono';letter-spacing:.12em;color:#92a9c2;position:relative;z-index:1}
+.marquee-tile b{font:700 clamp(36px,5vw,66px) 'Space Grotesk';letter-spacing:-.08em;color:#e7f4ff;position:relative;z-index:1;text-shadow:0 0 28px #087cf055}
+.tile-sec{background:radial-gradient(circle at 70% 55%,#087cf050,transparent 48%),linear-gradient(135deg,#071c2c,#0a0d16)}
+.tile-tools{background:radial-gradient(circle at 70% 55%,#2454a64a,transparent 48%),linear-gradient(135deg,#10152b,#070d16)}
+.tile-game{background:radial-gradient(circle at 70% 55%,#087cf044,transparent 48%),linear-gradient(135deg,#0d2234,#070d16)}
+.tile-data{background:radial-gradient(circle at 70% 55%,#14518a55,transparent 48%),linear-gradient(135deg,#0c1c2d,#080d15)}
+.tile-creative{background:radial-gradient(circle at 70% 55%,#234c8b55,transparent 48%),linear-gradient(135deg,#17172a,#080d15)}
+.tile-network{background:radial-gradient(circle at 70% 55%,#087cf055,transparent 48%),linear-gradient(135deg,#0a2437,#080d15)}
+.tile-learn{background:radial-gradient(circle at 70% 55%,#2b5a8b55,transparent 48%),linear-gradient(135deg,#122239,#080d15)}
+.book-content{z-index:10}
+.project-card{position:sticky;min-height:320px}
+@media(max-width:800px){.marquee-tile{width:245px;height:155px;padding:14px}.project-card{min-height:300px}}
+@media(max-width:540px){.marquee-tile{width:220px;height:145px}}
