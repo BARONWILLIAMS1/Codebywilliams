@@ -5,3 +5,6 @@ const stage=document.querySelector('.stage'),object=document.querySelector('.her
 
 /* The hero object also responds subtly to scroll position. */
 (()=>{const stage=document.querySelector('.stage'),obj=document.querySelector('.hero-object');if(!stage||!obj)return;let busy=false;addEventListener('scroll',()=>{if(busy)return;busy=true;requestAnimationFrame(()=>{const rect=stage.getBoundingClientRect(),progress=Math.max(-1,Math.min(1,(innerHeight*.55-rect.top)/Math.max(1,innerHeight)));obj.style.setProperty('--scroll-tilt',(progress*7)+'deg');if(!stage.matches(':hover'))obj.style.transform='rotateY(calc(-9deg + var(--scroll-tilt))) rotateX(calc(5deg - var(--scroll-tilt) / 2)) translateY('+(-progress*12)+'px)';busy=false})},{passive:true})})();
+
+/* Hold homepage motion and scrolling until the hero's 3D card intro completes. */
+(()=>{const body=document.body;if(!body.classList.contains('booting'))return;const card=document.querySelector('.hero-object');let released=false;const release=()=>{if(released)return;released=true;body.classList.remove('booting');body.classList.add('ready');document.documentElement.classList.remove('booting')};if(!card){release();return}card.addEventListener('animationend',e=>{if(e.animationName==='heroCardEntrance')release()},{once:false});setTimeout(release,3100)})();
