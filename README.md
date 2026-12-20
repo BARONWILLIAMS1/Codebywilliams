@@ -1,35 +1,35 @@
-# CodeByWilliams — Williams Jasper
+# CodeByWilliams — Portfolio
 
-A multi-page portfolio for Williams Jasper, featuring a cinematic dark/electric-blue identity, a vector brand lockup based on the supplied logo, CSS 3D hero object, scroll-reactive project galleries, and a pinned 3D technology-book experience.
+A Next.js portfolio for Williams Jasper, built around the original 3D portfolio reference supplied for this project.
+
+## Stack
+- Next.js App Router + React + TypeScript
+- Three.js via React Three Fiber / Drei
+- GSAP + ScrollTrigger
+- Custom CSS for Liquid Glass navigation, responsive layouts and the physical 3D book
+
+## Development
+```bash
+npm install
+npm run dev
+```
+
+## Production
+```bash
+npm run build
+npm start
+```
 
 ## Pages
-- `index.html` — cinematic homepage and scroll-driven 3D skill atlas
-- `about.html` — biography, experience and credentials
-- `work.html` — seven selected live projects
-- `services.html` — development, security, tools and consulting
-- `tools.html` — desktop software, security research and technical labs
-- `learn.html` — instructor information and manually turnable technology book
-- `contact.html` — project and training inquiry form
+- `/` — cinematic homepage and scroll-controlled technology book
+- `/about` — profile and experience
+- `/work` — seven supplied live projects
+- `/services` — development, security, tools and instruction
+- `/tools` — tools and scripting
+- `/learn` — technical instruction
+- `/contact` — inquiry form
 
-## Motion and interaction
-- Perspective-based floating logo/laptop hero with pointer tilt and scroll response
-- Opposing project marquees with scroll-reactive drift
-- Character-by-character about-text reveal
-- Staggered section reveals
-- Overlapping sticky project cards
-- Homepage skill atlas: five scroll chapters update a 3D open-book scene and animate technology chips as each category becomes active
-- Manual chapter controls on the learning page
-- Mobile navigation and reduced-motion fallbacks
+## Motion
+The homepage carries over the original reference's oversized hero typography, magnetic centrepiece, opposing scroll-reactive marquees, character-by-character about reveal, staggered service entrances and overlapping sticky project cards. The book is pinned while scroll controls its cover and page turns. The pinned scene has an opaque background. The hero object has no idle float animation after its entrance.
 
-## Run locally
-Open `index.html` in a browser or serve the repository root with a static web server. No build step is required.
-
-## Deploy with Vercel
-Import `BARONWILLIAMS1/Codebywilliams`, use root directory `./`, framework preset `Other`, and leave build/output commands empty for this static site. Every push to `main` triggers a new deployment when Git integration is enabled.
-
-## Contact
-- Email: williamsmillionaire9@gmail.com
-- WhatsApp: https://wa.me/2347077812780
-- GitHub: https://github.com/BARONWILLIAMS1
-
-The contact form opens the visitor's email client using a prefilled message. It does not store submissions server-side.
+The hero is a branded 3D glass monogram rather than a portrait because no personal portrait asset was supplied for this rebuild.
