@@ -113,3 +113,14 @@ body.ready .float-code{animation:none!important}
 .skill-book3d.turning .skill-chips span{animation:chipRise .38s both}
 @media(max-width:760px){.skill-stage{top:8vh;height:55vh;min-height:350px}.skill-step{min-height:72vh}.book-inside-left{padding:16px 12px}.book-inside-left strong{font-size:clamp(22px,7vw,34px)}}
 @media(prefers-reduced-motion:reduce){.skill-book3d,.book-cover,.book-pages{transition:none!important}.marquee-row{transform:none!important}}
+
+/* During the interactive book sequence the entire document is frozen.
+   Only the book's deliberate page-turn transition is allowed to animate. */
+html.book-sequence-lock,body.book-sequence-lock{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important}
+body.book-sequence-lock .shell>*{animation-play-state:paused!important}
+body.book-sequence-lock .shell>*:not(.skill-scroll){transition:none!important}
+body.book-sequence-lock .skill-scroll{position:relative;z-index:20}
+body.book-sequence-lock .skill-scroll *{animation-play-state:paused!important}
+body.book-sequence-lock .skill-book3d.turning .skill-chips span{animation:chipRise .38s both!important}
+body.book-sequence-lock .orbit{animation:none!important}
+body.book-sequence-lock .skill-step{transition:none!important}
