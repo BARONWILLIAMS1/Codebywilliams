@@ -89,3 +89,27 @@ body.ready .hero-object{animation:brandLevitate 8s ease-in-out infinite}
 .hero-object-face{background:#000!important;border-color:#238fe8aa!important;box-shadow:0 35px 75px #000c,0 0 80px #087cf044,inset 0 1px #ffffff22!important}
 .hero-object-face:before{background:linear-gradient(115deg,#ffffff12,transparent 36%,#087cf022 70%,transparent)!important}
 .hero-object-face img{width:96%;mix-blend-mode:normal!important;filter:drop-shadow(0 12px 18px #0008)!important}
+
+/* Scroll-led motion: no idle movement competes with the content. */
+body.ready .hero-object{animation:none!important;transform:rotateY(-9deg) rotateX(5deg)!important}
+body.ready .float-code{animation:none!important}
+.hero-orbit,.orbit{animation:none!important}
+.marquee-row,.marquee-row.reverse{animation:none!important;will-change:transform}
+.skill-stage{position:sticky;top:12vh;height:76vh;min-height:500px}
+.skill-track{align-items:stretch}
+.skill-steps{padding-bottom:0}
+.skill-step{min-height:88vh;opacity:.18;transform:none;transition:opacity .35s ease}
+.skill-step.is-current{opacity:1}
+.skill-book3d{transform:rotateY(-4deg) rotateX(1deg);transition:transform .85s cubic-bezier(.2,.75,.2,1)}
+.book-inside-left{position:absolute;inset:0 50% 0 0;border-radius:13px 0 0 13px;padding:24px 22px;background:linear-gradient(145deg,#f7fbff,#dbe8f2);color:#132b40;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset -8px 0 14px #20394c22}
+.book-inside-left strong{font:900 clamp(28px,4vw,52px)/.92 'Kanit';letter-spacing:-.04em}
+.book-inside-left .book-overline,.book-inside-left .book-cover-foot{font:9px 'DM Mono';letter-spacing:.1em;color:#367ca9}
+.book-cover{transform-origin:left center;transform:translateZ(5px);transition:transform 1.15s cubic-bezier(.2,.72,.18,1),filter 1.15s;backface-visibility:visible}
+.skill-book3d.open .book-cover{transform:translateZ(5px) rotateY(-154deg);filter:brightness(.82)}
+.book-pages{transform-origin:left center;transform:rotateY(0deg);transition:transform .72s cubic-bezier(.2,.7,.2,1),filter .72s}
+.skill-book3d.turning .book-pages{transform:rotateY(-18deg) translateZ(2px);filter:brightness(.9)}
+.skill-book3d.turning{transform:rotateY(-8deg) rotateX(1deg) translateY(-3px)}
+.skill-chips span{animation:none}
+.skill-book3d.turning .skill-chips span{animation:chipRise .38s both}
+@media(max-width:760px){.skill-stage{top:8vh;height:55vh;min-height:350px}.skill-step{min-height:72vh}.book-inside-left{padding:16px 12px}.book-inside-left strong{font-size:clamp(22px,7vw,34px)}}
+@media(prefers-reduced-motion:reduce){.skill-book3d,.book-cover,.book-pages{transition:none!important}.marquee-row{transform:none!important}}
