@@ -15,7 +15,11 @@ const escapeHtml = (value: string) =>
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
   try {
-    body = await request.json();
+    const parsed: unknown = await request.json();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return NextResponse.json({ error: "Please submit the form again." }, { status: 400 });
+    }
+    body = parsed as Record<string, unknown>;
   } catch {
     return NextResponse.json({ error: "Please submit the form again." }, { status: 400 });
   }
@@ -31,7 +35,8 @@ export async function POST(request: Request) {
   const details = typeof body.details === "string" ? body.details.trim() : "";
   const startedAt = Number(body.startedAt);
 
-  if (Date.now() - startedAt < 1800) {
+  const elapsed = Date.now() - startedAt;
+  if (!Number.isFinite(startedAt) || elapsed < 1800 || elapsed > 60 * 60 * 1000) {
     return NextResponse.json({ error: "Please take a moment to complete the form and try again." }, { status: 400 });
   }
   if (name.length < 2 || name.length > 100 || !EMAIL_PATTERN.test(email) || email.length > 254 ||
