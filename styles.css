@@ -56,3 +56,15 @@
 @keyframes orbitSpin{to{rotate:360deg}}
 @media(max-width:760px){.brand-logo{width:155px;height:42px}.stage{width:90vw;height:90vw;top:52%;opacity:.96}.hero-object-face{inset:25% 5%;border-radius:18px}.hero-object-face img{width:98%}.float-code{font-size:8px;padding:8px 10px}.code-a{left:0;top:16%}.code-b{right:0;top:39%}.code-c{bottom:16%;left:4%}.skill-scroll{padding:70px 18px}.skill-intro{display:block;padding:35px 0 25px}.scroll-hint{margin-top:20px}.skill-track{grid-template-columns:1fr;gap:0}.skill-stage{top:10vh;height:52vh;min-height:360px;z-index:2;pointer-events:none}.skill-book3d{width:min(100%,390px);height:78%;min-height:270px}.book-cover,.book-pages{padding:18px 14px}.book-pages p{font-size:10px;min-height:45px}.skill-chips{gap:5px;margin-top:9px}.skill-chips span{font-size:8px;padding:5px 6px}.page-footer{left:14px;right:14px;bottom:13px;font-size:7px}.skill-steps{margin-top:-5vh}.skill-step{min-height:70vh;padding:45px 0}.skill-step h3{font-size:38px}}
 @media(prefers-reduced-motion:reduce){.hero-object,.float-code,.orbit{animation:none}.skill-step,.skill-book3d,.book-pages{transition:none}.skill-chips span{animation:none}}
+
+/* Stacked project story cards */
+.featured-stack .project-stack{height:1120px;margin-top:55px}
+.featured-stack .project-card{grid-template-columns:.9fr 1.1fr;min-height:510px;padding:clamp(22px,4vw,48px);align-items:center}
+.featured-stack .project-copy{position:relative;z-index:2;max-width:470px}
+.featured-stack .project-copy h3{font:800 clamp(38px,5vw,68px)/.9 'Kanit';letter-spacing:-.04em;margin:25px 0 16px;color:#f2f7fc}
+.featured-stack .project-copy p{font:14px/1.8 'Manrope';color:#9aabba;max-width:430px;margin-bottom:26px}
+.featured-stack .project-copy a{font:10px 'DM Mono';letter-spacing:.13em;color:#9bd7ff;border-bottom:1px solid #4eaeef;padding-bottom:8px}
+.featured-stack .project-card .visual{min-height:360px;font:900 clamp(70px,12vw,160px)/.8 'Kanit';letter-spacing:-.08em;border:1px solid #7acaff33;position:relative;overflow:hidden}
+.featured-stack .project-card .visual:before,.featured-stack .project-card .visual:after{content:"";position:absolute;border:1px solid #c5e8ff66;border-radius:50%;width:75%;aspect-ratio:1;transform:rotateX(70deg);box-shadow:0 0 30px #4bb7ff44}
+.featured-stack .project-card .visual:after{width:52%;transform:rotateY(70deg) rotateZ(35deg)}
+@media(max-width:760px){.featured-stack .project-stack{height:auto}.featured-stack .project-card{min-height:0;padding:22px;grid-template-columns:1fr}.featured-stack .project-card .visual{min-height:200px}.featured-stack .project-card{position:relative;top:auto!important;margin-bottom:18px}}
