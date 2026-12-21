@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import CharacterScene from "@/components/character/CharacterScene";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -22,15 +21,15 @@ const chapters=[
  {title:"Cybersecurity & networking",intro:"Tools and foundations used in authorised security work, labs and network analysis.",skills:["Linux","Nmap","Wireshark","OWASP Top 10","Cisco Packet Tracer","TCP/IP"]},
  {title:"Desktop, mobile & game development",intro:"Building desktop and mobile experiences and experimenting with game systems.",skills:["Electron","Capacitor","Roblox Studio","Luau"]}
 ];
-function Hero3D(){return <div className="hero-art" id="magnetWrap" aria-label="Interactive three-dimensional character portrait"><CharacterScene/><span className="art-label label-a">DESIGN / ENGINEERING</span><span className="art-label label-b">CBW — 001</span></div>}
+function Hero3D(){return <div className="hero-art" id="magnetWrap" aria-label="Front-facing portrait of Williams"><img className="hero-portrait" src="/assets/williams-front.webp" alt="Front-facing portrait of Williams, without glasses" fetchPriority="high"/><span className="art-label label-a">DESIGN / ENGINEERING</span><span className="art-label label-b">CBW — 001</span></div>}
 function LagosClock(){const [time,setTime]=useState("--:--");useEffect(()=>{const update=()=>setTime(new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Lagos"}).format(new Date()));update();const timer=window.setInterval(update,30000);return()=>window.clearInterval(timer)},[]);return <span className="lagos-clock">WAT · {time}</span>}
 function Header(){const pathname=usePathname();const active=(path:string)=>pathname===path?"page":undefined;return <><div className="scroll-progress" aria-hidden="true"><span/></div><header className="site-header"><Link className="brand" href="/" aria-label="CodeByWilliams home"><img src="/assets/codebywilliams-icon.svg" alt="CBW"/></Link><nav className="nav-pill" aria-label="Primary navigation"><Link href="/about" aria-current={active("/about")}>About</Link><Link href="/work" aria-current={active("/work")}>Work</Link><Link href="/services" aria-current={active("/services")}>Services</Link><Link href="/tools" aria-current={active("/tools")}>Tools</Link><Link href="/learn" aria-current={active("/learn")}>Learn</Link><Link href="/contact" aria-current={active("/contact")} className="nav-contact">Let's talk <span>↗</span></Link></nav><details className="mobile-nav"><summary>MENU <span>＋</span></summary><div><Link href="/about" aria-current={active("/about")}>About</Link><Link href="/work" aria-current={active("/work")}>Work</Link><Link href="/services" aria-current={active("/services")}>Services</Link><Link href="/tools" aria-current={active("/tools")}>Tools</Link><Link href="/learn" aria-current={active("/learn")}>Learn</Link><Link href="/contact" aria-current={active("/contact")}>Contact ↗</Link></div></details></header></>}
 export default function Portfolio(){const root=useRef<HTMLElement>(null);
 useEffect(()=>{gsap.registerPlugin(ScrollTrigger);let magnetCleanup=()=>{};const ctx=gsap.context(()=>{if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  gsap.fromTo(".hero-copy > *",{y:34,opacity:0},{y:0,opacity:1,duration:.9,stagger:.13,ease:"power3.out",delay:.15});
- gsap.fromTo(".hero-art",{y:65,opacity:0,scale:.88,rotateY:-13},{y:0,opacity:1,scale:1,rotateY:0,duration:1.25,ease:"power4.out",delay:.35});
+ gsap.fromTo(".hero-art",{y:35,opacity:0,scale:.96},{y:0,opacity:1,scale:1,duration:1.05,ease:"power3.out",delay:.25});
  gsap.to(".scroll-progress span",{scaleX:1,ease:"none",scrollTrigger:{trigger:document.documentElement,start:"top top",end:"bottom bottom",scrub:true}});
- const magnet=document.querySelector<HTMLElement>(".hero-art");if(magnet){const move=(e:MouseEvent)=>{const r=magnet.getBoundingClientRect();gsap.to(magnet,{x:(e.clientX-r.left-r.width/2)*.035,y:(e.clientY-r.top-r.height/2)*.035,duration:.45,ease:"power2.out"})};const reset=()=>gsap.to(magnet,{x:0,y:0,duration:.8,ease:"elastic.out(1,.45)"});magnet.addEventListener("mousemove",move);magnet.addEventListener("mouseleave",reset);magnetCleanup=()=>{magnet.removeEventListener("mousemove",move);magnet.removeEventListener("mouseleave",reset)}}
+ 
  gsap.utils.toArray<HTMLElement>(".marquee-row").forEach((row,i)=>gsap.fromTo(row,{x:i===0?-170:170},{x:i===0?170:-170,ease:"none",scrollTrigger:{trigger:".marquee-section",start:"top bottom",end:"bottom top",scrub:1}}));
  const chars=gsap.utils.toArray<HTMLElement>(".about-char");gsap.fromTo(chars,{opacity:.14},{opacity:1,stagger:.018,ease:"none",scrollTrigger:{trigger:".about-copy",start:"top 78%",end:"bottom 48%",scrub:1}});
  gsap.fromTo(".service-row",{y:55,opacity:0},{y:0,opacity:1,stagger:.12,duration:.75,ease:"power3.out",scrollTrigger:{trigger:".services-list",start:"top 78%"}});
