@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -95,12 +95,14 @@ function Hair() {
     return matrices;
   }, []);
   const ref = useRef<THREE.InstancedMesh>(null);
-  useMemo(() => {
-    if (ref.current) curls.forEach((m, i) => ref.current!.setMatrixAt(i, m));
+  useEffect(() => {
+    if (!ref.current) return;
+    curls.forEach((m, i) => ref.current!.setMatrixAt(i, m));
+    ref.current.instanceMatrix.needsUpdate = true;
   }, [curls]);
   return <group>
     <mesh position={[0, 0.28, -0.015]} scale={[0.76, 0.79, 0.69]}>
-      <sphereGeometry args={[1, 64, 48]} />
+      <sphereGeometry args={[1, 64, 48, 0, Math.PI * 2, 0, Math.PI * 0.58]} />
       <meshPhysicalMaterial color="#100d0d" roughness={0.76} />
     </mesh>
     <instancedMesh ref={ref} args={[undefined, undefined, curls.length]} castShadow receiveShadow>
