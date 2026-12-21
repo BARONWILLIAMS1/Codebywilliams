@@ -36,7 +36,7 @@ function makeNoseGeometry() {
     const depth = 0.035 + Math.sin(Math.PI * t) * 0.105;
     for (let i = 0; i <= segments; i++) {
       const a = (i / segments) * Math.PI * 2;
-      vertices.push(Math.cos(a) * width, y, 0.755 + Math.sin(a) * depth + Math.sin(Math.PI * t) * 0.045);
+      vertices.push(Math.cos(a) * width, y, 0.815 + Math.sin(a) * depth + Math.sin(Math.PI * t) * 0.055);
     }
   }
   for (let j = 0; j < rings; j++) for (let i = 0; i < segments; i++) {
@@ -61,7 +61,7 @@ function Eye({ x }: { x: number }) {
   const iris = useMemo(() => new THREE.MeshPhysicalMaterial({ color: "#382016", roughness: 0.2, clearcoat: 1 }), []);
   const pupil = useMemo(() => new THREE.MeshBasicMaterial({ color: "#090706" }), []);
   const lid = useMemo(() => new THREE.MeshStandardMaterial({ color: "#713f30", roughness: 0.68 }), []);
-  return <group position={[x, 0.19, 0.695]} scale={[x < 0 ? 1 : -1, 1, 1]}>
+  return <group position={[x, 0.19, 0.805]} scale={[x < 0 ? 1 : -1, 1, 1]}>
     <mesh scale={[0.175, 0.102, 0.075]} material={white}><sphereGeometry args={[1, 40, 28]} /></mesh>
     <mesh position={[0, 0, 0.064]} scale={[0.058, 0.066, 0.018]} material={iris}><sphereGeometry args={[1, 32, 24]} /></mesh>
     <mesh position={[0, 0, 0.079]} scale={[0.027, 0.038, 0.01]} material={pupil}><sphereGeometry args={[1, 24, 16]} /></mesh>
@@ -130,10 +130,10 @@ function CharacterModel() {
     <Hair />
     <Eye x={-0.29} /><Eye x={0.29} />
     <mesh geometry={noseGeometry} material={skin} castShadow />
-    <mesh position={[-0.095, -0.245, 0.77]} scale={[0.045, 0.022, 0.035]} material={darkSkin}><sphereGeometry args={[1, 24, 16]} /></mesh>
-    <mesh position={[0.095, -0.245, 0.77]} scale={[0.045, 0.022, 0.035]} material={darkSkin}><sphereGeometry args={[1, 24, 16]} /></mesh>
-    <mesh position={[0, -0.47, 0.69]} scale={[0.17, 0.035, 0.045]} material={lips}><sphereGeometry args={[1, 40, 24]} /></mesh>
-    <mesh position={[0, -0.515, 0.685]} scale={[0.145, 0.026, 0.04]} material={lips}><sphereGeometry args={[1, 40, 24]} /></mesh>
+    <mesh position={[-0.095, -0.245, 0.855]} scale={[0.045, 0.022, 0.035]} material={darkSkin}><sphereGeometry args={[1, 24, 16]} /></mesh>
+    <mesh position={[0.095, -0.245, 0.855]} scale={[0.045, 0.022, 0.035]} material={darkSkin}><sphereGeometry args={[1, 24, 16]} /></mesh>
+    <mesh position={[0, -0.47, 0.815]} scale={[0.17, 0.035, 0.045]} material={lips}><sphereGeometry args={[1, 40, 24]} /></mesh>
+    <mesh position={[0, -0.515, 0.81]} scale={[0.145, 0.026, 0.04]} material={lips}><sphereGeometry args={[1, 40, 24]} /></mesh>
     {[-1, 1].map((side) => <group key={side} position={[side * 0.72, -0.01, -0.015]} rotation={[0, side * 0.12, side * -0.08]}>
       <mesh scale={[0.17, 0.25, 0.105]} material={skin}><sphereGeometry args={[1, 40, 28]} /></mesh>
       <mesh position={[0, 0, 0.085]} scale={[0.085, 0.15, 0.025]} material={darkSkin}><sphereGeometry args={[1, 32, 24]} /></mesh>
