@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
@@ -69,7 +69,7 @@ function HairCap() {
     }
     return {geometry:createCurlGeometry(),matrices:mats};
   },[]);
-  useMemo(()=>{if(mesh.current){matrices.forEach((m,i)=>mesh.current!.setMatrixAt(i,m));mesh.current.instanceMatrix.needsUpdate=true;}},[matrices]);
+  useEffect(()=>{if(!mesh.current)return;matrices.forEach((m,i)=>mesh.current!.setMatrixAt(i,m));mesh.current.instanceMatrix.needsUpdate=true;},[matrices]);
   return <group>
     <mesh position={[0,0.29,-0.025]} scale={[0.755,0.79,0.665]} rotation={[0,0,0]}>
       <sphereGeometry args={[1,96,64,0,Math.PI*2,0,Math.PI*0.61]}/>
