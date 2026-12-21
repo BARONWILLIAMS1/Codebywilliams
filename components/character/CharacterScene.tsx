@@ -32,7 +32,7 @@ function makeNoseGeometry() {
   for (let j = 0; j <= rings; j++) {
     const t = j / rings;
     const y = 0.24 - t * 0.54;
-    const width = 0.055 + Math.sin(Math.PI * t) * 0.105 + Math.exp(-((t - 0.88) / 0.16) ** 2) * 0.045;
+    const width = 0.055 + Math.sin(Math.PI * t) * 0.105 + Math.exp(-(((t - 0.88) / 0.16) ** 2)) * 0.045;
     const depth = 0.035 + Math.sin(Math.PI * t) * 0.105;
     for (let i = 0; i <= segments; i++) {
       const a = (i / segments) * Math.PI * 2;
