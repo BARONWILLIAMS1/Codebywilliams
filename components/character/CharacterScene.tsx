@@ -83,6 +83,7 @@ function HairCap() {
 
 function Eye({side}:{side:-1|1}) {
   const group=useRef<THREE.Group>(null);
+  useFrame((state)=>{if(!group.current)return;const cycle=state.clock.elapsedTime%5.1;const blink=cycle>4.78?Math.sin(((cycle-4.78)/0.32)*Math.PI):0;group.current.scale.y=1-0.86*Math.max(0,blink);});
   const sclera=useMemo(()=>new THREE.MeshPhysicalMaterial({color:"#d9d0c5",roughness:0.28,clearcoat:0.7}),[]);
   const iris=useMemo(()=>new THREE.MeshPhysicalMaterial({color:"#3b2117",roughness:0.22,clearcoat:1}),[]);
   const pupil=useMemo(()=>new THREE.MeshBasicMaterial({color:"#090605"}),[]);
