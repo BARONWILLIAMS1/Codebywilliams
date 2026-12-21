@@ -147,13 +147,10 @@ function CharacterModel() {
   const root=useRef<THREE.Group>(null);
   const head=useMemo(createHead,[]);
   const skin=useMemo(()=>new THREE.MeshPhysicalMaterial({color:"#8a4d38",roughness:0.68,metalness:0,clearcoat:0.06,clearcoatRoughness:0.8}),[]);
-  useFrame((state,delta)=>{
+  useFrame((state)=>{
     if(!root.current)return;
-    const targetY=state.pointer.x*0.24;
-    const targetX=-state.pointer.y*0.075;
-    root.current.rotation.y=THREE.MathUtils.damp(root.current.rotation.y,targetY,3.2,delta);
-    root.current.rotation.x=THREE.MathUtils.damp(root.current.rotation.x,targetX,3.2,delta);
-    root.current.position.y=-0.035+Math.sin(state.clock.elapsedTime*0.72)*0.012;
+    root.current.rotation.set(0,0,0);
+    root.current.position.y=-0.035+Math.sin(state.clock.elapsedTime*0.72)*0.006;
   });
   return <group ref={root} position={[0,-0.035,0]}>
     <mesh geometry={head} material={skin} castShadow receiveShadow/>
