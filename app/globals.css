@@ -154,3 +154,74 @@ body{overflow-x:clip}
 .hero-art:before{content:"";position:absolute;inset:13% 8% 7%;border-radius:50%;background:radial-gradient(ellipse at center,#087cf02a 0%,#087cf010 42%,transparent 72%);filter:blur(22px);pointer-events:none;}
 .hero-portrait{position:relative;z-index:1;max-width:100%;max-height:100%;object-fit:contain;object-position:center bottom;}
 .art-label{z-index:2;}
+
+
+/* Portrait visibility fix: keep the real portrait above legacy hero layers. */
+.hero-art{
+  position:absolute!important;
+  top:9%!important;
+  right:2.5%!important;
+  bottom:auto!important;
+  left:auto!important;
+  width:min(48vw,680px)!important;
+  height:min(76vh,700px)!important;
+  min-height:420px!important;
+  z-index:4!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:visible!important;
+  isolation:isolate;
+  pointer-events:none;
+  perspective:none!important;
+  transform:none!important;
+  background:transparent!important;
+}
+.hero-art::before{
+  content:"";
+  position:absolute;
+  inset:18% 10% 8%;
+  z-index:-1;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(8,124,240,.22),rgba(8,124,240,.06) 48%,transparent 74%);
+  filter:blur(24px);
+}
+.hero-portrait{
+  display:block!important;
+  position:relative!important;
+  z-index:2!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  opacity:1!important;
+  visibility:visible!important;
+  filter:drop-shadow(0 24px 42px rgba(0,0,0,.55))!important;
+}
+@media(max-width:800px){
+  .hero-section{
+    height:auto!important;
+    min-height:0!important;
+    padding:112px 7vw 28px!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+  }
+  .hero-copy{width:100%!important;padding-top:0!important}
+  .hero-art{
+    position:relative!important;
+    inset:auto!important;
+    align-self:center!important;
+    width:min(82vw,430px)!important;
+    height:clamp(260px,42vh,390px)!important;
+    min-height:260px!important;
+    margin:18px auto 22px!important;
+    z-index:2!important;
+  }
+  .hero-index{position:relative!important;left:auto!important;bottom:auto!important;margin-top:4px}
+}
+@media(max-width:420px){
+  .hero-art{width:88vw!important;height:270px!important;min-height:250px!important}
+}
