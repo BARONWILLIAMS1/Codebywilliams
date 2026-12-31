@@ -3,7 +3,7 @@ import InnerPage from "@/components/InnerPage";
 
 export const metadata: Metadata = {
   title: "Selected Work",
-  description: "Explore websites, web applications and digital projects built by Williams Jasper.",
+  description: "Explore selected full-stack projects, public web applications, dashboards, confidential case studies and cross-platform prototypes.",
   alternates: { canonical: "/work" },
 };
 

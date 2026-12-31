@@ -3,7 +3,7 @@ import InnerPage from "@/components/InnerPage";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Web development, authorised security assessment, custom tools and practical technical instruction from CodeByWilliams.",
+  description: "Full-stack web development, React and Next.js apps, business dashboards, agency collaboration, custom tools and authorised application security review.",
   alternates: { canonical: "/services" },
 };
 
