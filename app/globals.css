@@ -74,6 +74,8 @@ body{overflow-x:clip}
 .contact-form-heading h2{font:600 clamp(35px,4.5vw,58px)/.98 'Space Grotesk';letter-spacing:-.07em;margin:20px 0 12px}
 .contact-form-heading h2 em{font-style:normal;color:var(--blue)}
 .contact-form-heading p{max-width:470px;color:#9aabbd;font-size:13px;line-height:1.7;margin:0}
+.contact-delivery-note{margin:0;padding:15px 17px;border:1px solid #1689ff55;border-radius:12px;background:#087cf012;color:#c1d4e9;font-size:12px;line-height:1.65}
+.contact-delivery-note a{color:#8dc8ff;text-decoration:underline;text-underline-offset:2px}
 .contact-fields{display:grid;gap:10px}
 .contact-fields label{font:9px 'DM Mono';letter-spacing:.13em;text-transform:uppercase;color:#91a8bf;margin-top:5px}
 .contact-fields input,.contact-fields select,.contact-fields textarea{width:100%;min-width:0;border:1px solid #ffffff2b;border-radius:12px;background:#050a12;color:#f5f8fc;padding:15px 16px;outline:none;transition:border-color .2s,box-shadow .2s;font:13px Manrope,sans-serif}
@@ -84,7 +86,8 @@ body{overflow-x:clip}
 .contact-submit{width:100%;justify-content:center;cursor:pointer;font:600 10px 'DM Mono';letter-spacing:.1em}
 .contact-submit:disabled{opacity:.65;cursor:wait}
 .contact-feedback{min-height:18px;margin:-12px 0 0;font-size:12px;line-height:1.6;color:#8da2b7}
-.contact-feedback.sent{color:#79d9a4}.contact-feedback.error{color:#ff9a9a}
+.contact-feedback.sent{color:#79d9a4}.contact-feedback.error{color:#ff9a9a}.contact-feedback.fallback{color:#b9d8fa}
+.contact-email-draft{margin:0 0 7px;text-decoration:none}
 .contact-privacy{font:9px 'DM Mono';letter-spacing:.06em;color:#718399;margin:-15px 0 0}
 .contact-honeypot{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 .contact-aside{position:sticky;top:118px;display:grid;gap:14px;padding:25px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#0c1725,#070b12)}

@@ -2,11 +2,28 @@
 
 import { useState, type FormEvent } from "react";
 
-type SubmitState = "idle" | "sending" | "sent" | "error";
+type SubmitState = "idle" | "sending" | "sent" | "error" | "fallback";
 
-export default function ContactForm() {
+const CONTACT_EMAIL = "williamsmillionaire9@gmail.com";
+
+function createEmailDraft(values: FormData) {
+  const value = (key: string) => String(values.get(key) || "").trim();
+  const subject = `CodeByWilliams enquiry: ${value("enquiry").replace(/[\r\n]+/g, " ")}`;
+  const body = [
+    `Name: ${value("name")}`,
+    `Email: ${value("email")}`,
+    `Enquiry: ${value("enquiry")}`,
+    "",
+    value("details"),
+  ].join("\r\n").replace(/\r?\n/g, "\r\n");
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+export default function ContactForm({ deliveryConfigured }: { deliveryConfigured: boolean }) {
   const [status, setStatus] = useState<SubmitState>("idle");
   const [message, setMessage] = useState("");
+  const [directDeliveryAvailable, setDirectDeliveryAvailable] = useState(deliveryConfigured);
+  const [emailDraft, setEmailDraft] = useState("");
   const [startedAt] = useState(() => Date.now());
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -14,6 +31,11 @@ export default function ContactForm() {
     if (status === "sending") return;
     const form = event.currentTarget;
     const values = new FormData(form);
+    setEmailDraft("");
+    if (!directDeliveryAvailable) {
+      prepareEmail(values);
+      return;
+    }
     setStatus("sending");
     setMessage("");
 
@@ -31,7 +53,14 @@ export default function ContactForm() {
         }),
       });
       const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || "Your message could not be sent. Please try again.");
+      if (response.status === 503 && result.code === "CONTACT_NOT_CONFIGURED") {
+        setDirectDeliveryAvailable(false);
+        prepareEmail(values);
+        return;
+      }
+      if (!response.ok || result.ok !== true) {
+        throw new Error(result.error || "Your message could not be sent. Please try again.");
+      }
       form.reset();
       setStatus("sent");
       setMessage("Message received. Thank you — your enquiry has been sent.");
@@ -41,13 +70,30 @@ export default function ContactForm() {
     }
   }
 
+  function prepareEmail(values: FormData) {
+    setEmailDraft(createEmailDraft(values));
+    setStatus("fallback");
+    setMessage("Your email draft is ready. Open it in your email app, review it and press Send. Your enquiry has not been sent yet.");
+  }
+
+  function clearEmailDraft() {
+    if (emailDraft) {
+      setEmailDraft("");
+      setStatus("idle");
+      setMessage("");
+    }
+  }
+
   return (
-    <form className="contact-panel" onSubmit={handleSubmit} aria-label="Contact form">
+    <form className="contact-panel" onSubmit={handleSubmit} onChange={clearEmailDraft} aria-label="Contact form">
       <div className="contact-form-heading">
         <span className="section-kicker">SEND A PROJECT ENQUIRY</span>
         <h2>Let's build something<br /><em>worth using.</em></h2>
         <p>Tell me what you have in mind. A few details are enough to start the conversation.</p>
       </div>
+      {!directDeliveryAvailable && (
+        <p className="contact-delivery-note">Direct form delivery is unavailable right now. Fill in the details below to prepare an email, or contact me directly by <a href={`mailto:${CONTACT_EMAIL}`}>email</a> or <a href="https://wa.me/2347077812780" target="_blank" rel="noreferrer">WhatsApp</a>.</p>
+      )}
       <div className="contact-fields">
         <label htmlFor="contact-name">Full name</label>
         <input id="contact-name" name="name" type="text" autoComplete="name" placeholder="Your name" minLength={2} maxLength={100} required />
@@ -70,9 +116,12 @@ export default function ContactForm() {
         <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
       <button className="cta-button contact-submit" type="submit" disabled={status === "sending"}>
-        {status === "sending" ? "SENDING…" : status === "sent" ? "MESSAGE SENT ✓" : "SEND MESSAGE ↗"}
+        {status === "sending" ? "SENDING…" : status === "sent" ? "MESSAGE SENT ✓" : directDeliveryAvailable ? "SEND MESSAGE ↗" : "PREPARE EMAIL ↗"}
       </button>
       <p className={`contact-feedback ${status}`} role="status" aria-live="polite">{message}</p>
+      {emailDraft && (
+        <a className="cta-button contact-submit contact-email-draft" href={emailDraft}>OPEN EMAIL DRAFT ↗</a>
+      )}
       <p className="contact-privacy">Your details are used only to respond to this enquiry.</p>
     </form>
   );

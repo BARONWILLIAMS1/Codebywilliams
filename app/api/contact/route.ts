@@ -50,7 +50,8 @@ export async function POST(request: Request) {
 
   if (!apiKey || !from) {
     return NextResponse.json({
-      error: "The contact form is ready, but email delivery has not been configured yet. Please use the email or WhatsApp links for now.",
+      code: "CONTACT_NOT_CONFIGURED",
+      error: "Direct delivery is unavailable. Please prepare an email or contact me by email or WhatsApp.",
     }, { status: 503 });
   }
 

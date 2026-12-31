@@ -7,4 +7,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-export default function Page(){ return <InnerPage page="contact" />; }
+// Read only a boolean from server-side configuration, never the credentials.
+export const dynamic = "force-dynamic";
+
+export default function Page() {
+  const deliveryConfigured = Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM_EMAIL);
+  return <InnerPage page="contact" contactDeliveryConfigured={deliveryConfigured} />;
+}
