@@ -225,3 +225,17 @@ body{overflow-x:clip}
 @media(max-width:420px){
   .hero-art{width:88vw!important;height:270px!important;min-height:250px!important}
 }
+
+/* Keep the repaired portrait integrated with the dark hero, without covering the headline. */
+.hero-portrait{
+  width:auto!important;
+  height:auto!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  mask-image:linear-gradient(to right,transparent,#000 13%,#000 87%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 91%,transparent);
+  mask-composite:intersect;
+}
+@media(min-width:801px){
+  .hero-art{width:min(44vw,640px)!important;z-index:2!important}
+}
